@@ -1,0 +1,18 @@
+{
+  "delimiter": ";",
+  "decimal_separator": ",",
+  "date_format": "%d.%m.%Y",
+  "constants": {"account_id": "DEMO-ACCOUNT"},
+  "columns": {
+    "transaction_id": "Ref",
+    "date": "Booked",
+    "counterparty_id": "Party",
+    "counterparty_name": "Name",
+    "description": "Memo",
+    "balance": "Balance",
+    "category": "Type"
+  },
+  "credit_column": "Credit",
+  "debit_column": "Debit",
+  "category_map": {"Receipt": "customer_receipt", "Refund": "customer_refund"}
+}

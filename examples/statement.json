@@ -1,0 +1,9 @@
+{
+  "entity": "DEMO-ENTITY",
+  "start": "2026-01-01",
+  "end": "2026-02-28",
+  "accounts": [
+    {"id": "BANK-A", "currency": "GEL", "opening": "100.00", "closing": "278.00"},
+    {"id": "BANK-B", "currency": "GEL", "opening": "50.00", "closing": "832.00"}
+  ]
+}

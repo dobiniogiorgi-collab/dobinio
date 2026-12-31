@@ -1,0 +1,10 @@
+account_id,transaction_id,date,amount,category,counterparty_id,counterparty_name,transfer_id,balance,description
+BANK-A,A001,2026-01-03,1180.00,customer_receipt,DEMO-CUSTOMER-1,Example Buyer One,,1280.00,Synthetic customer payment
+BANK-A,A002,2026-01-04,-1000.00,internal_transfer,,,DEMO-XFER-1,280.00,Own account transfer
+BANK-A,A003,2026-01-04,-2.00,bank_fee,,,,278.00,Transfer fee
+BANK-B,B001,2026-01-05,1000.00,internal_transfer,,,DEMO-XFER-1,1050.00,Own account receipt
+BANK-B,B002,2026-01-06,-236.00,customer_refund,DEMO-CUSTOMER-1,Example Buyer One,,814.00,Synthetic refund
+BANK-B,B003,2026-01-10,-100.00,payroll,,,,714.00,Example salary settlement
+BANK-B,B004,2026-01-20,59.00,pos_settlement,,,,773.00,POS net settlement not gross sales
+BANK-B,B005,2026-02-03,118.00,customer_receipt,DEMO-CUSTOMER-2,Example Buyer Two,,891.00,Synthetic customer payment
+BANK-B,B006,2026-02-04,-59.00,customer_refund,DEMO-CUSTOMER-2,Example Buyer Two,,832.00,Synthetic refund

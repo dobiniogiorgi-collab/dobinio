@@ -1,0 +1,6 @@
+{
+  "entity": "DEMO-ENTITY",
+  "start": "2026-01-01",
+  "end": "2026-01-31",
+  "accounts": [{"id": "DEMO-ACCOUNT", "currency": "GEL", "opening": "0.00", "closing": "100.00"}]
+}
