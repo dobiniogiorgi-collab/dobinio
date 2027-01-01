@@ -1,0 +1,26 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v6.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run unit and command-line tests
+        run: python -m unittest discover -s tests -v
+      - name: Run fictional reconciliation
+        run: python -m dobinio --statement examples/statement.json --transactions examples/transactions.csv --output ci-demo-report --illustrative-vat-rate 18

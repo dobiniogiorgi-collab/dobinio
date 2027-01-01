@@ -1,9 +1,11 @@
 # DOBINIO Accounting System
 
 **Offline, auditable bank reconciliation for accountants and small businesses.**  
-ქართული დოკუმენტაცია: [ქართულად](docs/README.ka.md) · Current version: **0.1.0**
+ქართული დოკუმენტაცია: [ქართულად](docs/README.ka.md) · Current version: **0.1.1**
 
 DOBINIO is an early-stage, open-source accounting toolkit. Its first independently runnable module checks normalized bank statements without connecting to banks, tax portals, AI services or accounting databases. It helps a human reviewer trace movements and spot reconciliation problems; it does not decide tax treatment or post journal entries.
+
+[![Tests](https://github.com/dobiniogiorgi-collab/dobinio/actions/workflows/tests.yml/badge.svg)](https://github.com/dobiniogiorgi-collab/dobinio/actions/workflows/tests.yml)
 
 ## Quick start
 

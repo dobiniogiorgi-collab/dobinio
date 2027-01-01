@@ -32,7 +32,7 @@ account_id,transaction_id,date,amount,category,counterparty_id,counterparty_name
 | balance | Optional running balance **after** this movement; blank if absent. |
 | description | Original description if available; keep sensitive data private. |
 
-The CSV's source_row points to the physical starting line, including the header. Preserve multiline descriptions through CSV quoting. Identifier syntax is the same as entity. Avoid whitespace changes to IDs. If a bank export lacks a unique reference, create a reproducible unique identifier tied to the source document and row; manually verify overlap before combining statements.
+The CSV's source_row points to the physical starting line, including the header. True empty records are skipped without shifting source references. Quoted multiline descriptions preserve their physical starting line; whitespace-only or delimiter-only records are validated, not silently discarded. A bank reference reused by multiple booked movements (such as a payment and its fee) is a grouping value, not a posting identifier. Identifier syntax is the same as entity. Avoid whitespace changes to IDs. If a bank export lacks a unique reference, create a reproducible unique identifier tied to the source document and row; manually verify overlap before combining statements.
 
 ### Supported categories
 

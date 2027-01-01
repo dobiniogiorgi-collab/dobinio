@@ -140,6 +140,24 @@ def load_statement(path: Path) -> Statement:
         raise ValidationError(f"Invalid statement structure: {exc}") from None
 
 
+def iter_csv_records(reader):
+    """Yield the physical starting line and fields of each nonempty CSV record.
+
+    csv.reader counts physical lines, including multiline quoted fields. Skip an
+    empty record only after reading it, so later source positions stay exact.
+    Delimiter-only and whitespace-only records must still reach validation.
+    The caller consumes and validates the header first.
+    """
+    while True:
+        first_line = reader.line_num + 1
+        try:
+            fields = next(reader)
+        except StopIteration:
+            return
+        if fields:
+            yield first_line, fields
+
+
 def load_transactions(path: Path, statement: Statement) -> list[Transaction]:
     """Read booked signed amounts in source order; keep source line numbers."""
     transactions = []
@@ -147,18 +165,15 @@ def load_transactions(path: Path, statement: Statement) -> list[Transaction]:
     last_dates = {}
     try:
         with path.open(encoding="utf-8-sig", newline="") as source:
-            reader = csv.DictReader(source, strict=True)
-            if tuple(reader.fieldnames or ()) != FIELDS:
+            reader = csv.reader(source, strict=True)
+            headers = next(reader, [])
+            if tuple(headers) != FIELDS:
                 raise ValidationError("CSV header must match the documented normalized schema")
-            while True:
-                rownum = reader.line_num + 1
+            for rownum, fields in iter_csv_records(reader):
                 try:
-                    row = next(reader)
-                except StopIteration:
-                    break
-                try:
-                    if None in row or any(value is None for value in row.values()):
+                    if len(fields) != len(headers):
                         raise ValidationError("Wrong number of columns")
+                    row = dict(zip(headers, fields))
                     account = identifier(row["account_id"], "account_id")
                     if account not in statement.accounts:
                         raise ValidationError(f"Unknown account: {account}")

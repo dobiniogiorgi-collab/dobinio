@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
-from .core import FIELDS, money, ValidationError, load_statement, load_transactions
+from .core import FIELDS, money, ValidationError, load_statement, load_transactions, iter_csv_records
 
 OPTIONAL = {"category":"unclassified", "counterparty_id":"", "counterparty_name":"",
             "transfer_id":"", "balance":"", "description":""}
@@ -70,22 +70,18 @@ def normalize(source: Path, mapping: dict) -> str:
     writer = csv.DictWriter(out, fieldnames=FIELDS, lineterminator="\n")
     writer.writeheader()
     with source.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter=delimiter, strict=True)
-        headers = reader.fieldnames or []
+        reader = csv.reader(stream, delimiter=delimiter, strict=True)
+        headers = next(reader, [])
         if len(headers) != len(set(headers)):
             raise ValidationError("Duplicate source headers")
         needed = set(columns.values()) | ({debit, credit} if split else set())
         if not needed <= set(headers):
             raise ValidationError("Missing mapped headers: " + ", ".join(sorted(needed - set(headers))))
-        while True:
-            line = reader.line_num + 1
+        for line, fields in iter_csv_records(reader):
             try:
-                raw = next(reader)
-            except StopIteration:
-                break
-            try:
-                if None in raw or any(v is None for v in raw.values()):
+                if len(fields) != len(headers):
                     raise ValidationError("Wrong column count")
+                raw = dict(zip(headers, fields))
                 row = dict(OPTIONAL)
                 row.update(constants)
                 row.update({field: raw[header] for field, header in columns.items()})
